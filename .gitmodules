@@ -1,0 +1,3 @@
+[submodule "ME-HKXCoverter/external/DSAnimStudio"]
+	path = ME-HKXCoverter/external/DSAnimStudio
+	url = https://github.com/Meowmaritus/DSAnimStudio.git

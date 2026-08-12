@@ -1,0 +1,3 @@
+[submodule "external/DSAnimStudio"]
+	path = external/DSAnimStudio
+	url = https://github.com/Meowmaritus/DSAnimStudio.git

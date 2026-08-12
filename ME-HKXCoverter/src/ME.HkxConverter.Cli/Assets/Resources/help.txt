@@ -1,0 +1,57 @@
+Reads animation and skeleton HKX files and exports their parsed data.
+
+Usage:
+  ME.HkxConverter.Cli --animation <file> [--skeleton <file>] [--output <file>] [--output-format <xml|json>] [--variant <value>] [--tagfile] [--compendium <file>] [--hotfix]
+  ME.HkxConverter.Cli --skeleton <file> [--output <file>] [--output-format <xml|json>] [--variant <value>] [--tagfile] [--compendium <file>] [--hotfix]
+
+Parameters:
+  --animation <file>   HKX animation file to read.
+  --skeleton <file>    HKX skeleton, or optional companion for an animation export. When omitted, Skeleton.hkx beside the animation is used if present.
+  --output <file>      Optional output path. Animation output defaults to the selected extension; skeleton-only output appends .xml or .json to the input filename.
+  --output-format      Output format: xml, json, or unityanim. Defaults to xml.
+  --unity-root         Unity path root: master or empty. Defaults to master.
+  --unity-frame-skip   Frames skipped between exported Unity keys. Defaults to 0.
+  --variant <value>    HKXVariation value used by the legacy packfile reader.
+  --tagfile            Uses the Havok tagfile reader instead of the legacy packfile reader.
+  --compendium <file>  Optional Havok type compendium passed to the tagfile reader.
+  --hotfix             Enables the legacy DS1R animation hotfix in the packfile reader.
+  --help, -h           Displays this help.
+
+Examples by game:
+  Demon's Souls:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDeS
+  Dark Souls:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS1
+  Dark Souls II:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS2
+  Dark Souls III:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS3
+  Bloodborne:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXBloodBorne
+  Dark Souls Remastered:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --tagfile [--compendium types.compendium]
+  Sekiro:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --tagfile [--compendium types.compendium]
+  Elden Ring:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --tagfile [--compendium types.compendium]
+  Elden Ring Nightreign:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --tagfile [--compendium types.compendium]
+  Armored Core VI:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --tagfile [--compendium types.compendium]
+  Demon's Souls Remake:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --tagfile [--compendium types.compendium]
+  Unity, Animator above Master (default):
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS3 --output-format unityanim
+  Unity, Animator on Master:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS3 --output-format unityanim --unity-root empty
+  Unity, export every fourth frame:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS3 --output-format unityanim --unity-frame-skip 3
+  Animation as JSON:
+    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS3 --output-format json
+  Skeleton as XML:
+    ME.HkxConverter.Cli --skeleton skeleton.hkx --variant HKXDS3
+  Skeleton as JSON:
+    ME.HkxConverter.Cli --skeleton skeleton.hkx --variant HKXDS3 --output-format json
+
+Valid variant values:
+{{VALID_VARIANTS}}
