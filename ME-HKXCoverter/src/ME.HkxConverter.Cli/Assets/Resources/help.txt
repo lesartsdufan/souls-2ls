@@ -1,39 +1,48 @@
 Reads animation and skeleton HKX files from souls games and converts their parsed data to XML or JSON format.
+Basically, it dumps the information contained in an HKX animation (or skeleton) file into one of the output formats.
 
-Usage to export animations:
-  ME.HkxConverter.Cli --animation <file> [--skeleton <file>] [--output <file>] [--output-format <xml|json>] [--variant <value>] [--tagfile] [--compendium <file>] [--hotfix]
+Usage:
+  To export animations:
+	ME.HkxConverter.Cli --animation <file> [--skeleton <file>] [--output <file>] [--output-format <xml|json>] [--variant <value>] [--tagfile] [--compendium <file>] [--hotfix]
 
-Usage to export skeletons:  
-  ME.HkxConverter.Cli --skeleton <file> [--output <file>] [--output-format <xml|json>] [--variant <value>] [--tagfile] [--compendium <file>] [--hotfix]
+   To export skeletons:
+	ME.HkxConverter.Cli --skeleton <file> [--output <file>] [--output-format <xml|json>] [--variant <value>] [--tagfile] [--compendium <file>] [--hotfix]
 
 Parameters:
   --animation <file>   HKX animation file to read.
-  --skeleton <file>    HKX skeleton, or optional companion for an animation 
-	export. When omitted, Skeleton.hkx beside the animation is used if present.
-  --output <file>      Optional output path. Animation output defaults to the
-	selected extension; skeleton-only output appends .xml or .json to the input filename.
+  --skeleton <file>    HKX skeleton, or optional companion for an animation export. When omitted, Skeleton.hkx beside the animation is used if present.
+  --output <file>      Optional output path. Animation output defaults to the selected extension; skeleton-only output appends .xml or .json to the input filename.
   --output-format      Output format: xml or json. Defaults to xml.
   --variant <value>    HKXVariation value used by the legacy packfile reader.
   --tagfile            Uses the Havok tagfile reader instead of the legacy packfile reader.
   --compendium <file>  Optional Havok type compendium passed to the tagfile reader.
-  --hotfix             Enables the legacy DS1R animation hotfix in the packfile reader.
+  --hotfix             Enables the legacy DS1R animation hotfix in the packfile reader (not tested).
   --help, -h           Displays this help.
 
 Examples by game:
+  Export animation from DS3 in JSON format:
+	ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS1 --output-format json 
+
   Export animation from DS3 in XML format:
-    ME.HkxConverter.Cli --animation anim.hkx 
-		--skeleton skeleton.hkx --variant HKXDS3
+	ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --variant HKXDS3
 	
   Export animation from ER in JSON format:
-    ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx 
-		--tagfile [--compendium types.compendium] --output-format json 
+	ME.HkxConverter.Cli --animation anim.hkx --skeleton skeleton.hkx --tagfile --compendium types.compendium --output-format json 
 	  
-  Export skeleton as XML:
-    ME.HkxConverter.Cli --skeleton skeleton.hkx --variant HKXDS3
+  Export DS3 skeleton as XML:
+	ME.HkxConverter.Cli --skeleton skeleton.hkx --variant HKXDS3
+
+  Export ER skeleton as JSON:
+	ME.HkxConverter.Cli --skeleton skeleton.hkx --tagfile --compendium types.compendium  --output-format json 
 	
 
 Valid variant values:
 	HKXDeS, HKXDS1, HKXDS2, HKXDS3, HKXBloodBorne. 
-	DSR, ER and Sk do not use a variant, instead they require the
-		--tagfile [--compendium types.compendium] parameter. 
+	DSR, ER and Sk do not use a variant, instead they require the --tagfile [--compendium types.compendium] parameter. 
 
+Games supported:
+	Tested: DS1, DS3, ER.
+	Possibly: BB, Sk, DeS.
+	Nope: DS2, DSR.
+
+Thanks to Meowmaritus/DSAnimStudio for that amazing code, upon which this tool is based.

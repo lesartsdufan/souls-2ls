@@ -1,5 +1,8 @@
 # ME HKX Converter
 
+Requires net9.0-windows
+Current releases are in x86
+
 This project is a CLI tool to convert souls games character animation files in
 HKX format to XML or JSON. It basically dumps all the information of the 
 original HKX to a readable semistructured file, for whatever that may be useful
