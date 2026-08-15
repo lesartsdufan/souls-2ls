@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET build output
+**/bin/
+**/obj/
+**/publish/
+TestResults/
+
+# Local validation and sample assets
+samples/
+*.anim
+*.hkx
+*.dcx
+
+# OS files
+Thumbs.db
+Desktop.ini
